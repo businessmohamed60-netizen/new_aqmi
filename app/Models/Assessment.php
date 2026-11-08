@@ -23,15 +23,18 @@ class Assessment
         );
     }
 
-    public static function setModel(int $id, int $modelId): int
+    public static function setModel(int $id, int $modelId, ?string $activityType = null): int
     {
+        if ($activityType !== null) {
+            return Database::execute("UPDATE assessments SET model_id = ?, activity_type = ? WHERE id = ?", [$modelId, $activityType, $id]);
+        }
         return Database::execute("UPDATE assessments SET model_id = ? WHERE id = ?", [$modelId, $id]);
     }
 
     public static function update(int $id, array $data): int
     {
         $sets = []; $params = [];
-        foreach (['status', 'current_step', 'total_score', 'maturity_level', 'completed_at', 'model_id'] as $key) {
+        foreach (['status', 'current_step', 'total_score', 'maturity_level', 'completed_at', 'model_id', 'activity_type'] as $key) {
             if (array_key_exists($key, $data)) { $sets[] = "{$key} = ?"; $params[] = $data[$key]; }
         }
         if (empty($sets)) return 0;

@@ -81,6 +81,8 @@ $config = [
     'lang' => $_SESSION['lang'] ?? 'fr',
     'isModelSelection' => $isModelSelection,
     'models' => $models ?? [],
+    'activityOptions' => $activityOptions ?? [],
+    'userActivity' => $userActivity ?? '',
 ];
 
 // i18n labels for the questionnaire UI
@@ -121,6 +123,9 @@ $i18n = [
         'choose_model' => 'Choisissez votre modèle d\'évaluation',
         'choose_model_desc' => 'Sélectionnez le modèle qui correspond à votre contexte',
         'start_assessment' => 'Commencer l\'évaluation',
+        'choose_activity' => 'Votre activité industrielle',
+        'choose_activity_desc' => 'Sélectionnez votre secteur pour filtrer les questions pertinentes',
+        'activity_all' => 'Toutes les activités',
     ],
     'en' => [
         'choose_lang' => 'Choose your language',
@@ -158,6 +163,9 @@ $i18n = [
         'choose_model' => 'Choose your evaluation model',
         'choose_model_desc' => 'Select the model that matches your context',
         'start_assessment' => 'Start assessment',
+        'choose_activity' => 'Your industrial activity',
+        'choose_activity_desc' => 'Select your sector to filter relevant questions',
+        'activity_all' => 'All activities',
     ],
     'ar' => [
         'choose_lang' => 'اختر لغتك',
@@ -195,6 +203,9 @@ $i18n = [
         'choose_model' => 'اختر نموذج التقييم الخاص بك',
         'choose_model_desc' => 'اختر النموذج الذي يناسب سياقك',
         'start_assessment' => 'بدء التقييم',
+        'choose_activity' => 'نشاطك الصناعي',
+        'choose_activity_desc' => 'اختر قطاعك لتصفية الأسئلة ذات الصلة',
+        'activity_all' => 'كل الأنشطة',
     ],
     'es' => [
         'choose_lang' => 'Elija su idioma',
@@ -232,6 +243,9 @@ $i18n = [
         'choose_model' => 'Elija su modelo de evaluación',
         'choose_model_desc' => 'Seleccione el modelo que corresponde a su contexto',
         'start_assessment' => 'Comenzar la evaluación',
+        'choose_activity' => 'Su actividad industrial',
+        'choose_activity_desc' => 'Seleccione su sector para filtrar las preguntas relevantes',
+        'activity_all' => 'Todas las actividades',
     ],
 ];
 
@@ -475,10 +489,44 @@ ob_start();
 
       <div class="aqmi-select-divider"><span></span></div>
 
-      <!-- Step 2: Model Selection -->
+      <!-- Step 2: Industrial Activity Selection -->
+      <div class="aqmi-select-section" id="aqmiSelectActivitySection">
+        <div class="aqmi-select-section-header">
+          <span class="aqmi-select-step-badge">02<i class="fas fa-industry"></i></span>
+          <h2 class="aqmi-select-section-title" id="aqmiSelectActivityTitle">Votre activité industrielle</h2>
+          <p class="aqmi-select-section-sub" id="aqmiSelectActivityDesc">Sélectionnez votre secteur pour filtrer les questions pertinentes</p>
+        </div>
+        <div class="aqmi-select-model-grid" id="aqmiActivityChoices">
+          <button class="aqmi-select-model-card" data-activity="all" type="button">
+            <span class="aqmi-select-model-icon" style="background:#1F6FEB1a;color:#1F6FEB">
+              <i class="fas fa-globe"></i>
+            </span>
+            <div class="aqmi-select-model-info">
+              <span class="aqmi-select-model-name" id="aqmiActivityAllLabel">Toutes les activités</span>
+              <span class="aqmi-select-model-desc">Questions communes à tous les secteurs</span>
+            </div>
+            <span class="aqmi-select-model-check"><i class="fas fa-check-circle"></i></span>
+          </button>
+          <?php foreach (($config['activityOptions'] ?? []) as $actValue => $actLabel): ?>
+            <button class="aqmi-select-model-card" data-activity="<?= e($actValue) ?>" type="button">
+              <span class="aqmi-select-model-icon" style="background:#2EC4B61a;color:#139488">
+                <i class="fas fa-industry"></i>
+              </span>
+              <div class="aqmi-select-model-info">
+                <span class="aqmi-select-model-name"><?= e($actLabel) ?></span>
+              </div>
+              <span class="aqmi-select-model-check"><i class="fas fa-check-circle"></i></span>
+            </button>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <div class="aqmi-select-divider"><span></span></div>
+
+      <!-- Step 3: Model Selection -->
       <div class="aqmi-select-section" id="aqmiSelectModelSection">
         <div class="aqmi-select-section-header">
-          <span class="aqmi-select-step-badge">02<i class="fas fa-clipboard-list"></i></span>
+          <span class="aqmi-select-step-badge">03<i class="fas fa-clipboard-list"></i></span>
           <h2 class="aqmi-select-section-title" id="aqmiSelectModelTitle">Choisissez votre modèle d'évaluation</h2>
           <p class="aqmi-select-section-sub" id="aqmiSelectModelDesc">Sélectionnez le modèle qui correspond à votre contexte</p>
         </div>

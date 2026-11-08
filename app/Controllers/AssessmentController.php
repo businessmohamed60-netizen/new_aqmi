@@ -63,6 +63,7 @@ class AssessmentController
         Auth::requireAuth();
         $assessmentId = (int)($_POST['assessment_id'] ?? 0);
         $modelId = (int)($_POST['model_id'] ?? 0);
+        $activityType = trim($_POST['activity_type'] ?? '');
 
         $assessment = Assessment::find($assessmentId);
         if (!$assessment || $assessment['status'] !== 'in_progress') {
@@ -76,7 +77,7 @@ class AssessmentController
             return;
         }
 
-        Assessment::setModel($assessmentId, $modelId);
+        Assessment::setModel($assessmentId, $modelId, $activityType !== '' ? $activityType : null);
         jsonResponse(['success' => true, 'redirect' => '/assessment/' . $assessmentId]);
     }
 
@@ -90,11 +91,15 @@ class AssessmentController
         // If no model selected yet, show model selection screen
         if (!$assessment['model_id']) {
             $models = EvaluationModel::allActive();
-            view('assessment.index', compact('assessment', 'models'));
+            $user = \App\Models\User::find((int) Auth::user()['id']);
+            $userActivity = $user['activity_category'] ?? '';
+            $activityOptions = self::getActivityOptions($userActivity);
+            view('assessment.index', compact('assessment', 'models', 'userActivity', 'activityOptions'));
             return;
         }
 
         $modelId = (int)$assessment['model_id'];
+        $assessmentActivity = $assessment['activity_type'] ?? null;
         $modelDomains = EvaluationModel::getDomains($modelId);
         $domainIds = array_values(array_unique(array_column($modelDomains, 'id')));
 
@@ -118,10 +123,7 @@ class AssessmentController
         $currentDomainIndex = 0;
 
         foreach ($domains as $i => $domain) {
-            $questions = Database::fetchAll(
-                "SELECT * FROM questions WHERE domain_id = ? AND is_active = 1 AND (model_id = ? OR model_id IS NULL) ORDER BY sort_order",
-                [$domain['id'], $modelId]
-            );
+            $questions = Question::getByDomainAndModel($domain['id'], $modelId, $assessmentActivity);
             if (empty($questions)) continue;
 
             $domainTotal = count($questions);
@@ -401,6 +403,30 @@ class AssessmentController
         Assessment::delete($assessmentId);
         $_SESSION['success'] = 'Évaluation supprimée avec succès.';
         redirect('/user/dashboard');
+    }
+
+    private static function getActivityOptions(string $userActivity): array
+    {
+        $distinct = Question::getDistinctActivityTypes();
+        $values = array_filter(array_unique(array_merge(
+            array_column($distinct, 'activity_type'),
+            $userActivity !== '' ? [$userActivity] : []
+        )), fn($v) => $v !== '' && $v !== null);
+
+        $labels = [
+            'fabricant'    => 'Fabricant de pièces',
+            'sous-traitant' => 'Sous-traitant',
+            'distributeur'  => 'Distributeur',
+            'importateur'   => 'Importateur',
+            'equipementier'  => 'Équipementier',
+            'prestation'     => 'Prestation de services',
+        ];
+
+        $options = [];
+        foreach ($values as $v) {
+            $options[$v] = $labels[$v] ?? ucfirst($v);
+        }
+        return $options;
     }
 
     }

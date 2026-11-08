@@ -92,6 +92,7 @@ class AdminController
         $data = [
             'domain_id' => (int)($_POST['domain_id'] ?? 0),
             'model_id' => !empty($_POST['model_id']) ? (int)$_POST['model_id'] : null,
+            'activity_type' => $_POST['activity_type'] ?? 'all',
             'question_type' => $_POST['question_type'] ?? 'rating_scale',
             'title' => $_POST['title'] ?? '',
             'title_fr' => $_POST['title_fr'] ?? '',

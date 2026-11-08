@@ -15,6 +15,27 @@ class Question
         return Database::fetchAll("SELECT q.*, d.name as domain_name, d.name_fr as domain_name_fr, d.icon as domain_icon, d.sort_order as domain_sort FROM questions q JOIN domains d ON q.domain_id = d.id WHERE q.is_active = 1 AND d.is_active = 1 ORDER BY d.sort_order, q.sort_order");
     }
 
+    public static function getByDomainAndModel(int $domainId, int $modelId, ?string $activityType = null): array
+    {
+        if ($activityType !== null && $activityType !== '') {
+            return Database::fetchAll(
+                "SELECT * FROM questions WHERE domain_id = ? AND is_active = 1 AND (model_id = ? OR model_id IS NULL) AND (activity_type = 'all' OR activity_type = ?) ORDER BY sort_order",
+                [$domainId, $modelId, $activityType]
+            );
+        }
+        return Database::fetchAll(
+            "SELECT * FROM questions WHERE domain_id = ? AND is_active = 1 AND (model_id = ? OR model_id IS NULL) ORDER BY sort_order",
+            [$domainId, $modelId]
+        );
+    }
+
+    public static function getDistinctActivityTypes(): array
+    {
+        return Database::fetchAll(
+            "SELECT DISTINCT activity_type FROM questions WHERE is_active = 1 AND activity_type IS NOT NULL AND activity_type != '' AND activity_type != 'all' ORDER BY activity_type"
+        );
+    }
+
     public static function getByDomain(int $domainId): array
     {
         return Database::fetchAll("SELECT * FROM questions WHERE domain_id = ? AND is_active = 1 ORDER BY sort_order", [$domainId]);
@@ -28,10 +49,11 @@ class Question
     public static function create(array $data): int
     {
         return Database::insert(
-            "INSERT INTO questions (domain_id, model_id, question_type, title, title_fr, title_ar, title_es, options, is_required, help_text, help_text_fr, help_text_ar, help_text_es, description, description_fr, description_ar, description_es, weight, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO questions (domain_id, model_id, activity_type, question_type, title, title_fr, title_ar, title_es, options, is_required, help_text, help_text_fr, help_text_ar, help_text_es, description, description_fr, description_ar, description_es, weight, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 $data['domain_id'],
                 $data['model_id'] ?? null,
+                $data['activity_type'] ?? 'all',
                 $data['question_type'] ?? 'rating_scale',
                 $data['title'] ?? '', $data['title_fr'] ?? '', $data['title_ar'] ?? '', $data['title_es'] ?? '',
                 $data['options'] ?? null,
@@ -46,7 +68,7 @@ class Question
     public static function update(int $id, array $data): int
     {
         $sets = []; $params = [];
-        $allowed = ['domain_id', 'model_id', 'question_type', 'title', 'title_fr', 'title_ar', 'title_es', 'options', 'is_required', 'help_text', 'help_text_fr', 'help_text_ar', 'help_text_es', 'description', 'description_fr', 'description_ar', 'description_es', 'weight', 'sort_order', 'is_active'];
+        $allowed = ['domain_id', 'model_id', 'activity_type', 'question_type', 'title', 'title_fr', 'title_ar', 'title_es', 'options', 'is_required', 'help_text', 'help_text_fr', 'help_text_ar', 'help_text_es', 'description', 'description_fr', 'description_ar', 'description_es', 'weight', 'sort_order', 'is_active'];
         foreach ($allowed as $key) {
             if (array_key_exists($key, $data)) { $sets[] = "{$key} = ?"; $params[] = $data[$key]; }
         }

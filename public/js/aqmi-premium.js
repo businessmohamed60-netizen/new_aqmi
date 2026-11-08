@@ -1207,8 +1207,13 @@
   var selectLangEval = document.getElementById('aqmiSelectLangEvalText');
   var selectTitle = document.getElementById('aqmiSelectTitle');
   var selectDesc = document.getElementById('aqmiSelectDesc');
+  var activityCards = document.querySelectorAll('.aqmi-select-model-card[data-activity]');
+  var selectActivityTitle = document.getElementById('aqmiSelectActivityTitle');
+  var selectActivityDesc = document.getElementById('aqmiSelectActivityDesc');
+  var activityAllLabel = document.getElementById('aqmiActivityAllLabel');
   var selectedModelId = null;
   var selectedLang = currentLang;
+  var selectedActivity = cfg.userActivity || 'all';
   var selectScreenVisible = !!selectScreen && !!cfg.isModelSelection;
 
   function applySelectLabels(lang) {
@@ -1223,11 +1228,14 @@
     if (selectLangDesc && labels.choose_lang_desc) selectLangDesc.textContent = labels.choose_lang_desc;
     if (selectLangEval && labels.choose_lang_eval) selectLangEval.textContent = labels.choose_lang_eval;
     if (selectStartText && labels.start_assessment) selectStartText.textContent = labels.start_assessment;
+    if (selectActivityTitle && labels.choose_activity) selectActivityTitle.textContent = labels.choose_activity;
+    if (selectActivityDesc && labels.choose_activity_desc) selectActivityDesc.textContent = labels.choose_activity_desc;
+    if (activityAllLabel && labels.activity_all) activityAllLabel.textContent = labels.activity_all;
   }
 
   function updateSelectButton() {
     if (selectStartBtn) {
-      selectStartBtn.disabled = !(selectedModelId && selectedLang);
+      selectStartBtn.disabled = !(selectedModelId && selectedLang && selectedActivity);
     }
   }
 
@@ -1239,6 +1247,7 @@
         var formData = new FormData();
         formData.append('assessment_id', assessmentId);
         formData.append('model_id', selectedModelId);
+        formData.append('activity_type', selectedActivity || 'all');
         fetch('/assessment/select-model', { method: 'POST', body: formData })
           .then(function(r) { return r.json(); })
           .then(function(data) {
@@ -1287,6 +1296,17 @@
       });
     });
 
+    // Pre-select activity from user profile
+    activityCards.forEach(function(btn) {
+      if (btn.getAttribute('data-activity') === selectedActivity) btn.classList.add('selected');
+      btn.addEventListener('click', function() {
+        activityCards.forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        selectedActivity = btn.getAttribute('data-activity');
+        updateSelectButton();
+      });
+    });
+
     // Model selection
     modelCards.forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -1300,7 +1320,7 @@
     // Start button
     if (selectStartBtn) {
       selectStartBtn.addEventListener('click', function() {
-        if (selectStartBtn.disabled || !selectedModelId || !selectedLang) return;
+        if (selectStartBtn.disabled || !selectedModelId || !selectedLang || !selectedActivity) return;
         selectStartBtn.classList.add('loading');
         fetch('/lang/' + selectedLang, { method: 'GET', redirect: 'manual' })
           .catch(function() {})

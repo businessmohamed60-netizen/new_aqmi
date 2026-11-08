@@ -176,6 +176,16 @@ try {
                   <?php if ($modelName): ?>
                     <small class="model-badge"><i class="fas fa-layer-group me-1" style="font-size:0.55rem;"></i><?= e($modelName) ?></small>
                   <?php endif; ?>
+                  <?php
+                  $activityLabels = [
+                    'all' => 'Toutes', 'fabricant' => 'Fabricant', 'sous-traitant' => 'Sous-traitant',
+                    'distributeur' => 'Distributeur', 'importateur' => 'Importateur',
+                    'equipementier' => 'Équipementier', 'prestation' => 'Prestation',
+                  ];
+                  $qAct = $q['activity_type'] ?? 'all';
+                  $qActLabel = $activityLabels[$qAct] ?? ucfirst($qAct);
+                  ?>
+                  <small class="model-badge" style="background:#2EC4B618;color:#139488;"><i class="fas fa-industry me-1" style="font-size:0.55rem;"></i><?= e($qActLabel) ?></small>
                   <?php if ($q['description_fr']): ?>
                     <br><small style="color:var(--auto-text-muted);font-size:0.65rem;"><?= e(truncate($q['description_fr'], 60)) ?></small>
                   <?php endif; ?>

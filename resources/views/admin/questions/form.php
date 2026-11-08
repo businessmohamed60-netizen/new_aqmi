@@ -127,6 +127,28 @@ $langs = [
             </div>
 
             <div class="mb-3">
+              <label class="auto-label">Activité industrielle</label>
+              <select name="activity_type" class="auto-select">
+                <option value="all" <?= ($question['activity_type'] ?? 'all') === 'all' ? 'selected' : '' ?>>Toutes les activités (commune)</option>
+                <?php
+                $activityOpts = [
+                  'fabricant'    => 'Fabricant de pièces',
+                  'sous-traitant' => 'Sous-traitant',
+                  'distributeur'  => 'Distributeur',
+                  'importateur'   => 'Importateur',
+                  'equipementier'  => 'Équipementier',
+                  'prestation'     => 'Prestation de services',
+                ];
+                $qActivity = $question['activity_type'] ?? 'all';
+                foreach ($activityOpts as $actVal => $actLabel):
+                ?>
+                  <option value="<?= $actVal ?>" <?= $qActivity === $actVal ? 'selected' : '' ?>><?= e($actLabel) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <small style="color:var(--auto-text-muted);font-size:0.65rem;">Filtre cette question selon l'activité de l'entreprise évaluée</small>
+            </div>
+
+            <div class="mb-3">
               <label class="auto-label">Domaine *</label>
               <select name="domain_id" class="auto-select" id="domainSelect" required>
                 <option value="">Sélectionnez un domaine</option>
