@@ -258,7 +258,7 @@ $extraStyles = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/l
     // Override fixed positioning: embed inside dashboard, below the 60px sticky topbar
     . '.aqmi-premium {'
     . '  position: fixed !important;'
-    . '  top: var(--aqmi-top, 60px) !important;'
+    . '  top: var(--aqmi-top, var(--ud-topbar-h, 64px)) !important;'
     . '  left: 0 !important;'
     . '  right: 0 !important;'
     . '  bottom: var(--aqmi-bottom, 0px) !important;'
@@ -273,6 +273,7 @@ $extraStyles = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/l
     . '.aqmi-progress-wrap { padding-top: 1rem; }'
     // Select screen: absolute within .aqmi-premium instead of fixed to viewport
     . '.aqmi-select-screen { position: absolute !important; inset: 0 !important; z-index: 50 !important; overflow-y: auto; }'
+    . '.aqmi-select-screen { align-items: flex-start !important; }'
     // Floating gauge: absolute within .aqmi-premium
     . '.aqmi-gauge { position: absolute !important; }'
     // Domain transition: absolute within container
@@ -283,7 +284,7 @@ $extraStyles = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/l
     . '.ud-content { padding-bottom: 0 !important; }'
     . '}'
     // ===== SELECT v3 (choix langue + modèle) : supprimer ce bloc pour revenir à l'ancien rendu =====
-    . '.aqmi-select-screen-inner { max-width: 1000px; margin: 0 auto; padding: clamp(1rem, 3vh, 2rem) 1.5rem 5.5rem; box-sizing: border-box; }'
+    . '.aqmi-select-screen-inner { max-width: 1000px; margin: auto; padding: clamp(1rem, 3vh, 2rem) 1.5rem 5.5rem; box-sizing: border-box; }'
     . '.aqmi-select-hero { text-align: center; margin-bottom: clamp(0.5rem, 2vh, 1.25rem); }'
     . '.aqmi-select-screen .aqmi-select-hero-icon { width: 46px; height: 46px; font-size: 1.1rem; margin: 0 auto 0.5rem; }'
     . '.aqmi-select-screen .aqmi-select-hero-title { font-size: clamp(1.2rem, 3.2vh, 1.75rem); margin: 0 0 0.25rem; line-height: 1.2; }'
@@ -692,7 +693,7 @@ ob_start();
 
   function place() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var top = 60, bottom = 0;
+    var top = 64, bottom = 0;
 
     // 1) estimation par selecteurs (barres epinglees ou en haut de page)
     document.querySelectorAll(SEL).forEach(function (el) {
