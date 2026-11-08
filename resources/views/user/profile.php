@@ -279,9 +279,57 @@ $langCode = $_SESSION['lang'] ?? 'fr';
       <input type="text" id="sector" name="sector" class="ud-form-input" placeholder="Ex: Automobile, Aéronautique..." value="<?= e($user['sector'] ?? '') ?>" required>
     </div>
     <div class="ud-form-group">
-      <label class="ud-form-label" for="activity_category">Catégorie d'activité <span class="req">*</span></label>
-      <input type="text" id="activity_category" name="activity_category" class="ud-form-input" placeholder="Ex: Fabrication, Assemblage..." value="<?= e($user['activity_category'] ?? '') ?>" required>
+      <label class="ud-form-label" for="activity_family"><?= __('profile.activity_family') ?: 'Famille d\'activité industrielle' ?> <span class="req">*</span></label>
+      <select id="activity_family" name="activity_family" class="ud-form-select" required>
+        <option value=""><?= __('profile.select_family') ?: 'Sélectionnez une famille...' ?></option>
+        <?php foreach ($activityFamilies as $fam): ?>
+          <option value="<?= e($fam) ?>" <?= (($userActivityFamily ?? '') === $fam) ? 'selected' : '' ?>><?= e($fam) ?></option>
+        <?php endforeach; ?>
+      </select>
     </div>
+  </div>
+  <div class="ud-form-row">
+    <div class="ud-form-group">
+      <label class="ud-form-label" for="activity_id"><?= __('profile.activity') ?: 'Activité industrielle principale' ?> <span class="req">*</span></label>
+      <select id="activity_id" name="activity_id" class="ud-form-select" required>
+        <option value=""><?= __('profile.select_activity') ?: 'Sélectionnez une activité...' ?></option>
+        <?php
+        $currentActivityId = (int)($user['activity_id'] ?? 0);
+        $currentFamily = $userActivityFamily ?? '';
+        foreach ($activities as $act):
+            $label = \App\Models\IndustrialActivity::localizedLabel($act, $langCode);
+        ?>
+          <option value="<?= (int)$act['id'] ?>"
+                  data-family="<?= e($act['family']) ?>"
+                  <?= $currentActivityId === (int)$act['id'] ? 'selected' : '' ?>
+                  <?= $currentFamily !== '' && $currentFamily !== $act['family'] ? 'hidden' : '' ?>>
+            <?= e($label) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+      <input type="hidden" name="activity_family_hidden" id="activity_family_hidden" value="<?= e($user['activity_family'] ?? '') ?>">
+    </div>
+    <div class="ud-form-group">
+      <label class="ud-form-label" for="activity_category"><?= __('profile.activity_category_legacy') ?: 'Catégorie d\'activité (ancienne saisie)' ?></label>
+      <input type="text" id="activity_category" name="activity_category" class="ud-form-input" placeholder="Conservé pour référence" value="<?= e($user['activity_category'] ?? '') ?>">
+      <div class="ud-form-hint"><?= __('profile.activity_category_hint') ?: 'Champ libre conservé — utilisez la sélection ci-dessus pour une activité reconnue.' ?></div>
+    </div>
+  </div>
+  <div class="ud-form-group">
+    <label class="ud-form-label"><?= __('profile.secondary_activities') ?: 'Activités secondaires (optionnel)' ?></label>
+    <select id="secondary_activity_ids" name="secondary_activity_ids[]" class="ud-form-select" multiple size="4" style="min-height:90px;">
+      <?php
+      $secondaryIds = array_column($secondaryActivities, 'id');
+      foreach ($activities as $act):
+          $label = \App\Models\IndustrialActivity::localizedLabel($act, $langCode);
+          if ($currentActivityId === (int)$act['id']) continue;
+      ?>
+        <option value="<?= (int)$act['id'] ?>" <?= in_array((int)$act['id'], $secondaryIds, true) ? 'selected' : '' ?>>
+          <?= e($label) ?> — <?= e($act['family']) ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+    <div class="ud-form-hint"><?= __('profile.secondary_activities_hint') ?: 'Maintenez Ctrl/Cmd pour sélectionner plusieurs activités.' ?></div>
   </div>
   <div class="ud-form-row">
     <div class="ud-form-group">
@@ -514,6 +562,44 @@ $langCode = $_SESSION['lang'] ?? 'fr';
   <?php endforeach; ?>
 </div>
 <?php endif; ?>
+
+<script>
+// ---- Industrial activity: family → activity cascade ----
+(function() {
+  var familySelect = document.getElementById('activity_family');
+  var activitySelect = document.getElementById('activity_id');
+  var familyHidden = document.getElementById('activity_family_hidden');
+  if (!familySelect || !activitySelect) return;
+
+  // Determine the family of the currently selected activity on load
+  var selectedOpt = activitySelect.querySelector('option[selected]');
+  if (selectedOpt && selectedOpt.dataset.family) {
+    familySelect.value = selectedOpt.dataset.family;
+    if (familyHidden) familyHidden.value = selectedOpt.dataset.family;
+  }
+
+  function filterActivities() {
+    var fam = familySelect.value;
+    if (familyHidden) familyHidden.value = fam;
+    var options = activitySelect.querySelectorAll('option[data-family]');
+    options.forEach(function(opt) {
+      if (!fam || opt.dataset.family === fam) {
+        opt.removeAttribute('hidden');
+      } else {
+        opt.setAttribute('hidden', '');
+      }
+    });
+    // If the selected option is now hidden, reset
+    var cur = activitySelect.options[activitySelect.selectedIndex];
+    if (cur && cur.hasAttribute('hidden')) {
+      activitySelect.value = '';
+    }
+  }
+
+  familySelect.addEventListener('change', filterActivities);
+  filterActivities();
+})();
+</script>
 
 <script>
 (function() {

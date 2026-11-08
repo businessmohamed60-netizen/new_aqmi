@@ -449,7 +449,19 @@ class UserController
             [Auth::id()]
         );
 
-        view('user.profile', compact('user', 'loginHistory'));
+        $activities = \App\Models\IndustrialActivity::allActive();
+        $activityFamilies = \App\Models\IndustrialActivity::getFamilies();
+        $secondaryActivities = \App\Models\IndustrialActivity::getSecondaryForUser((int) Auth::id());
+
+        // Resolve the family of the user's current main activity (if any)
+        $userActivityFamily = '';
+        $currentActivityId = (int)($user['activity_id'] ?? 0);
+        if ($currentActivityId > 0) {
+            $act = \App\Models\IndustrialActivity::find($currentActivityId);
+            if ($act) $userActivityFamily = $act['family'];
+        }
+
+        view('user.profile', compact('user', 'loginHistory', 'activities', 'activityFamilies', 'secondaryActivities', 'userActivityFamily'));
     }
 
     public function updateProfile(): void
@@ -527,7 +539,17 @@ class UserController
             $updateData[$f] = $val !== '' ? (strpos($f, 'rate') !== false || strpos($f, 'percent') !== false ? (float)$val : (int)$val) : null;
         }
 
+        // Structured industrial activity (references industrial_activities.id)
+        $activityId = (int)($_POST['activity_id'] ?? 0);
+        $updateData['activity_id'] = $activityId > 0 ? $activityId : null;
+
         \App\Models\User::update(Auth::id(), $updateData);
+
+        // Secondary activities (optional, many)
+        $secondaryIds = $_POST['secondary_activity_ids'] ?? [];
+        if (!is_array($secondaryIds)) $secondaryIds = [];
+        $secondaryIds = array_map('intval', array_filter($secondaryIds, fn($v) => (int)$v > 0));
+        \App\Models\IndustrialActivity::setSecondaryForUser((int) Auth::id(), $secondaryIds);
 
         $newLang = trim($_POST['preferred_lang'] ?? '');
         if (in_array($newLang, ['fr', 'en', 'ar', 'es'], true)) {

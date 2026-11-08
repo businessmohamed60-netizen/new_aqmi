@@ -32,7 +32,7 @@ class User
     {
         $sets = []; $params = [];
         $keys = ['role_id', 'firstname', 'lastname', 'email', 'password', 'phone', 'is_active', 'avatar', 'assessment_limit',
-            'company', 'job_title', 'sector', 'activity_category', 'oem_tier', 'product_category',
+            'company', 'job_title', 'sector', 'activity_category', 'activity_id', 'oem_tier', 'product_category',
             'main_clients', 'annual_revenue', 'export_percentage', 'production_sites',
             'workforce_production', 'workforce_engineering', 'country', 'company_size',
             'website', 'certifications', 'founded_year', 'production_type', 'production_capacity',
