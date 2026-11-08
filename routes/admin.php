@@ -24,6 +24,17 @@ $router->get('/admin/questions/export', 'AdminController@questionExport', $admin
 
 // Domains
 $router->get('/admin/domains', 'AdminController@domains', $adminMiddleware);
+
+// Industrial Activities
+$router->get('/admin/activities', 'AdminController@activities', $adminMiddleware);
+$router->get('/admin/activities/create', 'AdminController@activityForm', $adminMiddleware);
+$router->get('/admin/activities/edit/{id}', 'AdminController@activityForm', $adminMiddleware);
+$router->post('/admin/activities/save', 'AdminController@activitySave', $adminMiddleware);
+$router->get('/admin/activities/delete/{id}', 'AdminController@activityDelete', $adminMiddleware);
+$router->post('/admin/activities/toggle/{id}', 'AdminController@activityToggle', $adminMiddleware);
+$router->get('/admin/activities/{id}/questions', 'AdminController@activityQuestions', $adminMiddleware);
+
+// Domains (continued)
 $router->get('/admin/domains/create', 'AdminController@domainForm', $adminMiddleware);
 $router->get('/admin/domains/edit/{id}', 'AdminController@domainForm', $adminMiddleware);
 $router->post('/admin/domains/save', 'AdminController@domainSave', $adminMiddleware);

@@ -1208,4 +1208,77 @@ class AdminController
         $_SESSION['success'] = 'Demande rejetée.';
         redirect('/admin/consolidated/' . $id);
     }
+
+    // === INDUSTRIAL ACTIVITIES ===
+    public function activities(): void
+    {
+        Auth::requireAuth();
+        $activities = \App\Models\IndustrialActivity::all();
+        view('admin.activities.index', compact('activities'));
+    }
+
+    public function activityForm(array $params): void
+    {
+        Auth::requireAuth();
+        $id = (int)($params['id'] ?? 0);
+        $activity = $id ? \App\Models\IndustrialActivity::find($id) : null;
+        $families = \App\Models\IndustrialActivity::getFamilies();
+        view('admin.activities.form', compact('activity', 'families'));
+    }
+
+    public function activitySave(): void
+    {
+        Auth::requireAuth();
+        $id = (int)($_POST['id'] ?? 0);
+        $data = [
+            'code' => trim($_POST['code'] ?? ''),
+            'family' => trim($_POST['family'] ?? ''),
+            'name_fr' => trim($_POST['name_fr'] ?? ''),
+            'name_en' => trim($_POST['name_en'] ?? ''),
+            'name_es' => trim($_POST['name_es'] ?? ''),
+            'name_ar' => trim($_POST['name_ar'] ?? ''),
+            'is_active' => isset($_POST['is_active']) ? 1 : 0,
+            'sort_order' => (int)($_POST['sort_order'] ?? 0),
+        ];
+        if ($id > 0) {
+            \App\Models\IndustrialActivity::update($id, $data);
+        } else {
+            \App\Models\IndustrialActivity::create($data);
+        }
+        $_SESSION['success'] = 'Activité industrielle enregistrée.';
+        redirect('/admin/activities');
+    }
+
+    public function activityDelete(array $params): void
+    {
+        Auth::requireAuth();
+        $id = (int)($params['id'] ?? 0);
+        if ($id > 0) \App\Models\IndustrialActivity::delete($id);
+        $_SESSION['success'] = 'Activité supprimée.';
+        redirect('/admin/activities');
+    }
+
+    public function activityToggle(array $params): void
+    {
+        Auth::requireAuth();
+        $id = (int)($params['id'] ?? 0);
+        $activity = \App\Models\IndustrialActivity::find($id);
+        if ($activity) {
+            \App\Models\IndustrialActivity::update($id, ['is_active' => $activity['is_active'] ? 0 : 1]);
+        }
+        jsonResponse(['success' => true]);
+    }
+
+    public function activityQuestions(array $params): void
+    {
+        Auth::requireAuth();
+        $id = (int)($params['id'] ?? 0);
+        $activity = \App\Models\IndustrialActivity::find($id);
+        if (!$activity) { redirect('/admin/activities'); return; }
+        $questions = Database::fetchAll(
+            "SELECT q.*, d.name_fr as domain_name_fr, d.name as domain_name FROM questions q JOIN domains d ON q.domain_id = d.id WHERE q.activity_id = ? OR q.activity_type = ? ORDER BY d.sort_order, q.sort_order",
+            [$id, $activity['code']]
+        );
+        view('admin.activities.questions', compact('activity', 'questions'));
+    }
 }

@@ -1213,7 +1213,7 @@
   var activityAllLabel = document.getElementById('aqmiActivityAllLabel');
   var selectedModelId = null;
   var selectedLang = currentLang;
-  var selectedActivity = cfg.userActivity || 'all';
+  var selectedActivity = cfg.userActivityCode || cfg.userActivity || 'all';
   var selectScreenVisible = !!selectScreen && !!cfg.isModelSelection;
 
   function applySelectLabels(lang) {

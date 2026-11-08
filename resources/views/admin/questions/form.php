@@ -128,24 +128,27 @@ $langs = [
 
             <div class="mb-3">
               <label class="auto-label">Activité industrielle</label>
-              <select name="activity_type" class="auto-select">
+              <select name="activity_type" class="auto-select" id="activitySelect">
                 <option value="all" <?= ($question['activity_type'] ?? 'all') === 'all' ? 'selected' : '' ?>>Toutes les activités (commune)</option>
                 <?php
-                $activityOpts = [
-                  'fabricant'    => 'Fabricant de pièces',
-                  'sous-traitant' => 'Sous-traitant',
-                  'distributeur'  => 'Distributeur',
-                  'importateur'   => 'Importateur',
-                  'equipementier'  => 'Équipementier',
-                  'prestation'     => 'Prestation de services',
-                ];
+                $indActivities = \App\Models\IndustrialActivity::allActive();
+                $groupedActs = [];
+                foreach ($indActivities as $ia) {
+                    $groupedActs[$ia['family']][] = $ia;
+                }
                 $qActivity = $question['activity_type'] ?? 'all';
-                foreach ($activityOpts as $actVal => $actLabel):
+                foreach ($groupedActs as $famName => $famActs):
                 ?>
-                  <option value="<?= $actVal ?>" <?= $qActivity === $actVal ? 'selected' : '' ?>><?= e($actLabel) ?></option>
+                  <optgroup label="<?= e($famName) ?>">
+                    <?php foreach ($famActs as $ia): ?>
+                      <option value="<?= e($ia['code']) ?>" <?= $qActivity === $ia['code'] ? 'selected' : '' ?>>
+                        <?= e($ia['name_fr']) ?> (<?= e($ia['code']) ?>)
+                      </option>
+                    <?php endforeach; ?>
+                  </optgroup>
                 <?php endforeach; ?>
               </select>
-              <small style="color:var(--auto-text-muted);font-size:0.65rem;">Filtre cette question selon l'activité de l'entreprise évaluée</small>
+              <small style="color:var(--auto-text-muted);font-size:0.65rem;">Filtre cette question selon l'activité de l'entreprise évaluée. Gérer les activités depuis <a href="/admin/activities" style="color:var(--auto-cyan);">le référentiel des activités</a>.</small>
             </div>
 
             <div class="mb-3">

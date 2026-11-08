@@ -111,6 +111,9 @@
             <a class="nova-sidebar-link <?= isActive('/admin/domains') ?>" href="/admin/domains">
                 <i class="fas fa-folder"></i><span>Domaines</span>
             </a>
+            <a class="nova-sidebar-link <?= isActive('/admin/activities') ?>" href="/admin/activities">
+                <i class="fas fa-industry"></i><span>Activités</span>
+            </a>
             <a class="nova-sidebar-link <?= isActive('/admin/questions') ?>" href="/admin/questions">
                 <i class="fas fa-question-circle"></i><span>Questions</span>
             </a>

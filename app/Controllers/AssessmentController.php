@@ -77,6 +77,18 @@ class AssessmentController
             return;
         }
 
+        // If no explicit activity chosen, fall back to the user's profile activity.
+        if ($activityType === '' || $activityType === 'all') {
+            $user = \App\Models\User::find((int) Auth::user()['id']);
+            $userActivityId = (int)($user['activity_id'] ?? 0);
+            if ($userActivityId > 0) {
+                $ia = \App\Models\IndustrialActivity::find($userActivityId);
+                if ($ia) {
+                    $activityType = $ia['code'];
+                }
+            }
+        }
+
         Assessment::setModel($assessmentId, $modelId, $activityType !== '' ? $activityType : null);
         jsonResponse(['success' => true, 'redirect' => '/assessment/' . $assessmentId]);
     }
@@ -94,7 +106,25 @@ class AssessmentController
             $user = \App\Models\User::find((int) Auth::user()['id']);
             $userActivity = $user['activity_category'] ?? '';
             $activityOptions = self::getActivityOptions($userActivity);
-            view('assessment.index', compact('assessment', 'models', 'userActivity', 'activityOptions'));
+
+            // Resolve the user's main industrial activity from the structured
+            // profile (activity_id → industrial_activities.code). This becomes
+            // the default selected activity on the selection screen.
+            $userActivityCode = '';
+            $userActivityId = (int)($user['activity_id'] ?? 0);
+            if ($userActivityId > 0) {
+                $ia = \App\Models\IndustrialActivity::find($userActivityId);
+                if ($ia) {
+                    $userActivityCode = $ia['code'];
+                    // Ensure the user's activity is available in the options
+                    if (!isset($activityOptions[$ia['code']])) {
+                        $langCode = $_SESSION['lang'] ?? 'fr';
+                        $activityOptions[$ia['code']] = \App\Models\IndustrialActivity::localizedLabel($ia, $langCode);
+                    }
+                }
+            }
+
+            view('assessment.index', compact('assessment', 'models', 'userActivity', 'activityOptions', 'userActivityCode'));
             return;
         }
 

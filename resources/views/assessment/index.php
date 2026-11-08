@@ -83,6 +83,7 @@ $config = [
     'models' => $models ?? [],
     'activityOptions' => $activityOptions ?? [],
     'userActivity' => $userActivity ?? '',
+    'userActivityCode' => $userActivityCode ?? '',
 ];
 
 // i18n labels for the questionnaire UI
