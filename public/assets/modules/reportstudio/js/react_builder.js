@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  console.info('RS-BUILDER-BUILD 2026-10-11 fix456 loaded');
+  console.info('RS-BUILDER-BUILD 2026-11-27 fix789 loaded');
 
   const { useState, useEffect, useRef, useCallback, useMemo, useReducer } = React;
   const h = React.createElement;
