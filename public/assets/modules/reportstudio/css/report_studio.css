@@ -618,7 +618,7 @@
   cursor: pointer;
   transition: all var(--rs-transition);
   position: relative;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .rs-block:hover {
   border-color: var(--rs-primary-light);
@@ -712,8 +712,8 @@
 
 /* Block preview */
 .rs-block-preview {
-  padding: 10px;
-  min-height: 44px;
+  padding: 8px;
+  min-height: 36px;
 }
 .rs-live-render {
   pointer-events: none;
