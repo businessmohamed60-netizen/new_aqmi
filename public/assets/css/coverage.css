@@ -1,0 +1,99 @@
+/* NOVAQYS — Couverture Afrique & Europe (carte en points + corridors animés). Préfixe .cv-* */
+.cv{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 82% 40%,rgba(72,91,227,.28),transparent 60%),radial-gradient(600px 400px at 5% 100%,rgba(44,185,165,.16),transparent 60%),var(--navy)}
+.cv-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,64px);align-items:center}
+.cv .sec-title{font-size:clamp(28px,3.4vw,42px)}
+.cv .sec-sub{margin-bottom:28px}
+.cv-feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cv-feat{display:flex;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(164,113,222,.22);transition:.25s}
+.cv-feat:hover{background:rgba(255,255,255,.09);border-color:#2CB9A5;transform:translateY(-2px)}
+.cv-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#72D5E9;background:rgba(114,213,233,.12)}
+.cv-ic svg{width:22px;height:22px}
+.cv-feat h3{font-size:15.5px;line-height:1.25;margin-bottom:4px;color:#fff}
+.cv-feat p{font-size:13.5px;line-height:1.5;color:#c9c6dc;margin:0}
+.cv-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 12px;font:600 13px var(--font-body);color:#d6d2ea}
+.cv-legend span{display:inline-flex;align-items:center;gap:8px}
+.cv-legend .k{display:inline-block;width:12px;height:12px;border-radius:50%}
+.k.a{background:#2CB9A5}.k.e{background:#A471DE}.k.h{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.k.f{width:22px;height:0;border-radius:0;border-top:2px dashed #72D5E9}
+.cv-note{font-size:12.5px;color:#9a96bd;max-width:560px;margin:0}
+
+/* Carte */
+.cv-mapbox{position:relative;max-width:480px;width:100%;margin:0 auto;padding:10px}
+.cv-mapbox::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(circle,rgba(114,213,233,.14),transparent 70%);filter:blur(20px)}
+.cv-map{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.cv-map .land path{fill:none;stroke-width:4.6;stroke-linecap:round}
+.cv-map .la{stroke:#2CB9A5;stroke-opacity:.55}
+.cv-map .le{stroke:#B58CF2;stroke-opacity:.9}
+.cv-map .arc{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 7;opacity:.85}
+.cv-map .arc.a{stroke:#3BD6C2}.cv-map .arc.e{stroke:#C6A2F5}
+.cv-map .mv{fill:#fff;filter:drop-shadow(0 0 4px #72D5E9)}
+.cv-map .hub .core{fill:#fff;stroke-width:2.4}
+.cv-map .hub.a .core{stroke:#2CB9A5}.cv-map .hub.e .core{stroke:#A471DE}
+.cv-map .hub .ping{fill:none;stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.cv-map .hub.a .ping{stroke:#2CB9A5}.cv-map .hub.e .ping{stroke:#A471DE}
+.cv-map .hub.home .core{fill:#3BD647;stroke:#fff;stroke-width:2.6}
+.cv-map .hub.home .ping{stroke:#3BD647}
+.cv-map text{font:600 11.5px var(--font-body);fill:#eceaf8;paint-order:stroke;stroke:#0B0B14;stroke-width:3.5px;stroke-linejoin:round}
+.cv-map .hub.home text{font-weight:700;font-size:13px;fill:#fff}
+
+/* Animations déclenchées à l'apparition (.reveal → .in) */
+@keyframes cv-dots{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes cv-flow{to{stroke-dashoffset:-20}}
+@keyframes cv-ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes cv-hub{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes cv-breath{0%,100%{stroke-opacity:.45}50%{stroke-opacity:.7}}
+.cv-map .land,.cv-map .arcs,.cv-map .movers,.cv-map .hub{opacity:0}
+.cv-mapbox.in .land{animation:cv-dots 1.4s ease-out forwards;transform-origin:center;transform-box:fill-box}
+.cv-mapbox.in .la{animation:cv-breath 5s 1.6s ease-in-out infinite}
+.cv-mapbox.in .arcs{animation:cv-dots .8s 1.2s ease-out forwards}
+.cv-mapbox.in .arc{animation:cv-flow 1.4s linear infinite}
+.cv-mapbox.in .movers{animation:cv-dots .5s 1.8s forwards}
+.cv-mapbox.in .hub{animation:cv-hub .5s calc(.5s + var(--i)*.1s) cubic-bezier(.3,1.6,.5,1) forwards;transform-box:fill-box;transform-origin:center}
+.cv-mapbox.in .hub .ping{animation:cv-ping 2.6s calc(1.5s + var(--i)*.22s) ease-out infinite}
+.cv-mapbox.in .hub.home .ping{animation-duration:1.8s}
+
+@media(max-width:1020px){.cv-grid{grid-template-columns:1fr}.cv-mapbox{max-width:420px}}
+@media(max-width:640px){.cv-feats{grid-template-columns:1fr}.cv-map text{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){
+  .cv-map .land,.cv-map .arcs,.cv-map .hub{opacity:1 !important;animation:none !important}
+  .cv-map .movers{display:none}.cv-map .hub .ping{display:none}.cv-map .arc{animation:none !important}
+  .cv-feat{transition:none}
+}
+
+/* ===== v2 : carte modernisée ===== */
+.cv-right{display:flex;flex-direction:column;gap:20px;align-items:center;min-width:0}
+.cv-mapbox{max-width:500px;padding:14px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(164,113,222,.28);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);overflow:visible}
+.cv-mapbox::before{inset:0;border-radius:28px;background:radial-gradient(60% 45% at 62% 35%,rgba(114,213,233,.12),transparent 70%);filter:none}
+.cv-map{border-radius:18px}
+.cv-map .grat path{fill:none;stroke:#8f8ad0;stroke-opacity:.09;stroke-width:.8;stroke-dasharray:2 5}
+.cv-map .land path{stroke-width:3.7}
+.cv-map .lc{stroke:#7d7aa8;stroke-opacity:.2}
+.cv-map .la{stroke:#2CB9A5;stroke-opacity:.6}
+.cv-map .le{stroke:#B58CF2;stroke-opacity:.9}
+.cv-map .hub .core{stroke-width:2}
+.cv-map .hub text{opacity:0;transition:opacity .2s;font-size:11px;pointer-events:none}
+.cv-map .hub.lab text,.cv-map .hub.on text{opacity:1}
+.cv-map .hub.home text{opacity:1}
+.cv-map .hub.on .core{fill:#3BD647;stroke:#fff}
+.cv-map .hub.on .ping{opacity:1;animation:none;transform:scale(2.6);stroke-width:2}
+.cv-mapbox.in .hub{animation:cv-hub .5s calc(.4s + var(--i)*.06s) cubic-bezier(.3,1.6,.5,1) forwards}
+.cv-mapbox.in .hub .ping{animation:cv-ping 2.8s calc(1.2s + var(--i)*.15s) ease-out infinite}
+/* balayage lumineux */
+.cv-scan{position:absolute;inset:14px;border-radius:18px;overflow:hidden;pointer-events:none}
+.cv-scan::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(114,213,233,.16),transparent)}
+.cv-mapbox.in .cv-scan::before{animation:cv-scan 6s 1.5s ease-in-out infinite}
+@keyframes cv-scan{0%{left:-30%}60%,100%{left:110%}}
+/* pastilles flottantes */
+.cv-mapbox .float{position:absolute;z-index:3;color:var(--ink);animation:tbx-float 5s ease-in-out infinite}
+.cv-f1{left:-22px;top:58%}.cv-f2{right:-14px;bottom:3%;animation-delay:-2.5s !important}
+.cv-mapbox .float span:not(.ic){color:var(--muted)}
+/* liste des pôles */
+.cv-chips{display:grid;gap:12px;width:100%;max-width:500px}
+.cv-chips>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cv-chips b{flex:none;font:700 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;width:68px}
+.cv-chips b.a{color:#3BD6C2}.cv-chips b.e{color:#C6A2F5}
+.cv-chip{font:600 12.5px var(--font-body);padding:6px 12px;border-radius:99px;color:#e6e3f5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:.2s}
+.cv-chip:hover,.cv-chip:focus-visible,.cv-chip.on{background:rgba(59,214,71,.18);border-color:#3BD647;color:#fff;outline:none;transform:translateY(-1px)}
+@media(max-width:1020px){.cv-mapbox{max-width:440px}.cv-chips{max-width:440px}}
+@media(max-width:640px){.cv-f1{left:-6px}.cv-f2{right:-6px}.cv-chips b{width:100%}.cv-mapbox .float{transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.cv-scan::before,.cv-mapbox .float{animation:none !important}.cv-map .hub text{transition:none}}

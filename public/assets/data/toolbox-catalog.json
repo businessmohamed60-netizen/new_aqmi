@@ -1,0 +1,26 @@
+{
+  "_doc": "Source unique du catalogue de la section Toolbox. Pour ajouter une famille ou un document : éditer ce fichier puis lancer `python3 tools/build_toolbox.py`. N'ajouter que des documents réellement disponibles.",
+  "families": [
+    {"id":"smq","letter":"A","title":"Système de management de la qualité","items":["Manuel qualité","Politique qualité","Procédures de management","Instructions de travail","Cartographie des processus","Fiches processus","Matrice des interactions","Matrice de responsabilités","Indicateurs de performance","Tableaux de bord","Gestion documentaire"]},
+    {"id":"diag","letter":"B","title":"Diagnostic et accompagnement IATF 16949","items":["Check-list de diagnostic IATF","Matrice de conformité","Analyse des écarts","Plan de mise en conformité","Plan de transition","Évaluation de la maturité","Rapport de diagnostic","Plan d'accompagnement","Suivi des actions","Préparation à la certification"]},
+    {"id":"audit","letter":"C","title":"Audit qualité","items":["Programme annuel d'audit","Plan d'audit","Check-list audit système","Check-list audit processus","Check-list audit produit","Audit de fabrication","Audit fournisseur","Rapport d'audit","Fiches de constats","Suivi des non-conformités","Évaluation des auditeurs"]},
+    {"id":"core","letter":"D","title":"Core Tools Automobile","items":["APQP","PPAP","AMDEC produit","AMDEC processus","Plan de surveillance","SPC","MSA","Capabilité processus","Gestion des caractéristiques spéciales","Dossiers de validation produit et processus"]},
+    {"id":"risques","letter":"E","title":"Gestion des risques et opportunités","items":["Analyse des risques","Matrice de criticité","AMDEC","SWOT","Analyse des risques processus","Plan de traitement des risques","Suivi des opportunités"]},
+    {"id":"nc","letter":"F","title":"Non-conformités et résolution de problèmes","items":["Fiche de non-conformité","Méthode 5 Why","Diagramme Ishikawa","Méthode 8D","Analyse des causes racines","Plan d'actions correctives","Vérification de l'efficacité","Gestion des réclamations clients"]},
+    {"id":"fournisseurs","letter":"G","title":"Management des fournisseurs","items":["Évaluation des fournisseurs","Qualification des fournisseurs","Audit fournisseur","Suivi des performances","Tableau de bord fournisseurs","Gestion des non-conformités fournisseurs","Plan de développement fournisseur"]},
+    {"id":"prod","letter":"H","title":"Production et maîtrise opérationnelle","items":["Instructions de contrôle","Plan de surveillance","Fiches de réglage","Gestion des changements","Maîtrise des équipements","Traçabilité","Gestion des produits non conformes","Validation des processus","Surveillance des opérations de fabrication"]},
+    {"id":"formation","letter":"I","title":"Formation et compétences","items":["Matrice des compétences","Plan de formation","Fiches de fonction","Évaluation des compétences","Supports de sensibilisation","Évaluation de l'efficacité des formations"]},
+    {"id":"iso2026","letter":"J","title":"ISO 9001:2026 – Mise à jour et transition","items":["Analyse des changements de l'édition 2026","Comparaison avec ISO 9001:2015","Matrice de correspondance","Diagnostic de transition","Analyse des impacts","Plan de transition","Mise à jour documentaire","Programme d'accompagnement"],"note":"Les documents de transition sont basés sur les publications officielles et les correspondances validées, sans exigences inventées."}
+  ],
+  "gallery": [
+    {"label":"Procédure qualité","kind":"procedure"},
+    {"label":"Fiche processus","kind":"process"},
+    {"label":"Check-list d'audit IATF","kind":"checklist"},
+    {"label":"Rapport de diagnostic","kind":"report"},
+    {"label":"Matrice de conformité","kind":"matrix"},
+    {"label":"Tableau de bord","kind":"dashboard"},
+    {"label":"Dossier AMDEC","kind":"fmea"},
+    {"label":"Plan de surveillance","kind":"controlplan"},
+    {"label":"Rapport 8D","kind":"eightd"}
+  ]
+}
