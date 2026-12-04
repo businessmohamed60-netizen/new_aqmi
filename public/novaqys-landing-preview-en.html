@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVAQYS — AQMI: assess your automotive quality maturity for free</title>
+<link rel="alternate" hreflang="fr" href="landing.html">
+<link rel="alternate" hreflang="en" href="novaqys-landing-preview-en.html">
 <meta name="description" content="AQMI Starter: free self-assessment of your quality maturity. NOVAQYS ecosystem: AQMI, NARA, LMS, QMS and the ASIN marketplace for automotive parts manufacturers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1025,6 +1027,13 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .nv-shell,.nv-shell .logo-img,.nv-glide,.nv-mega,.nv-sheet,.nv-sheet [data-s],.nv-scrim,.nv-burger i,.nv-gauge-val,.nv-chev{transition:none!important}
 }
+/* Guide consultation */
+.gd-card{display:block;border-top:4px solid var(--c)}
+.gd-k{display:block;font:600 13px var(--font-body);color:var(--c);margin-bottom:10px}
+.gd-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+@media(max-width:1000px){#guide .g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#guide .g4{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1260px) and (max-width:1399px){.nv-links .nv-link{padding:0 8px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1033,7 +1042,7 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
 <div class="topbar">
   <div class="wrap">
     <span class="msg">AQMI Starter assessment <a href="/user/login">100% free →</a> no credit card, no commitment</span>
-    <div class="lang"><a href="https://claude.ai/artifact/Ar2tMzY9ejaBs1LK8t96n1">FR</a><b>EN</b></div>
+    <div class="lang"><a href="landing.html" hreflang="fr" lang="fr">FR</a><b>EN</b></div>
   </div>
 </div>
 
@@ -1055,6 +1064,7 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
           <a class="nv-link" href="#parcours" data-spy="parcours">Journey</a>
           <a class="nv-link" href="#benefices" data-spy="benefices">Benefits</a>
           <a class="nv-link" href="#toolbox" data-spy="toolbox">Toolbox</a>
+          <a class="nv-link" href="#guide" data-spy="guide">Guide</a>
           <a class="nv-link" href="#contact" data-spy="contact">Contact</a>
         </nav>
         <div class="nv-actions">
@@ -1088,9 +1098,10 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
       <a href="#parcours" data-s style="--i:3">Journey<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
       <a href="#benefices" data-s style="--i:4">Benefits<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
       <a href="#toolbox" data-s style="--i:5">Toolbox<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
-      <a href="#contact" data-s style="--i:6">Contact<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
+      <a href="#guide" data-s style="--i:6">RFQ guide<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
+      <a href="#contact" data-s style="--i:7">Contact<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></a>
     </nav>
-    <div class="nv-sh-cta" data-s style="--i:7">
+    <div class="nv-sh-cta" data-s style="--i:8">
       <a class="btn primary" href="/user/login">Get your AQMI score</a>
       <a class="btn ghost" href="https://claude.ai/artifact/HpAKM8iRbWrFKzrd2uWQxG">Account request</a>
     </div>
@@ -1443,6 +1454,24 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
   </div>
 </section>
 
+<!-- GUIDE -->
+<section class="sec" id="guide" aria-labelledby="gd-title">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Free practical guide</span>
+      <h2 class="sec-title" id="gd-title">Responding to an RFQ for <b>mixed parts</b></h2>
+      <p class="sec-sub">Plastic, metal and rubber: 14 steps from reading the specification to the Go / No Go decision, each linked to its standards (IATF 16949, ISO, AIAG, VDA).</p>
+    </div>
+    <div class="grid g4">
+      <a class="card gd-card reveal" href="novaqys-guide-consultation-en.html#s1" style="--c:#732BD0"><span class="gd-k">A · Steps 1 to 3</span><h3>Scoping</h3><p>Scope and types of mixed parts, response process (M0 to M6), data to obtain from the customer.</p></a>
+      <a class="card gd-card reveal" href="novaqys-guide-consultation-en.html#s4" style="--c:#0B6FB0"><span class="gd-k">B · Steps 4 to 9</span><h3>Feasibility &amp; design</h3><p>Interface and materials, metal, rubber and plastic feasibility, joining, functions and testing.</p></a>
+      <a class="card gd-card reveal" href="novaqys-guide-consultation-en.html#s10" style="--c:#0F766E"><span class="gd-k">C · Steps 10 to 12</span><h3>Control &amp; risks</h3><p>Materials and traceability, FMEA and special characteristics, preliminary control plan.</p></a>
+      <a class="card gd-card reveal" href="novaqys-guide-consultation-en.html#s13" style="--c:#15803D"><span class="gd-k">D · Steps 13 to 14</span><h3>Offer &amp; decision</h3><p>Capacity, costing and technical file, validation, series launch and Go / No Go.</p></a>
+    </div>
+    <div class="gd-cta"><a class="btn primary" href="novaqys-guide-consultation-en.html">Read the full guide →</a><a class="btn ghost" href="novaqys-guide-consultation-en.html#index">Index of standards</a></div>
+  </div>
+</section>
+
 <!-- TOOLBOX:START (généré par tools/build_toolbox.py — ne pas éditer à la main) -->
 <section class="sec dark tbx-hero" id="toolbox" aria-labelledby="tbx-title">
   <div class="wrap tbx-hero-grid">
@@ -1757,7 +1786,7 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
       </div>
       <div>
         <h5>Company</h5>
-        <a href="#pourquoi">Why NOVAQYS</a><a href="#parcours">Journey</a><a href="#benefices">Benefits</a><a href="/aqmi-starter.html">AQMI Starter</a><a href="#contact">Contact</a>
+        <a href="#pourquoi">Why NOVAQYS</a><a href="#parcours">Journey</a><a href="#benefices">Benefits</a><a href="/aqmi-starter.html">AQMI Starter</a><a href="novaqys-guide-consultation-en.html">RFQ guide</a><a href="#contact">Contact</a>
       </div>
       <div>
         <h5>Contact</h5>
@@ -1864,6 +1893,7 @@ html.nv-lock,html.nv-lock body{overflow:hidden}
     $$('.panel').forEach(function(p){var on=p.id==='p-'+key;p.classList.toggle('active',on);p.hidden=!on});
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){openTab(t.id.slice(2))})});
+  var q=/[?&]tab=(starter|pro|nara|lms)\b/.exec(location.search); if(q) openTab(q[1]);
   $$('[data-tab]').forEach(function(a){a.addEventListener('click',function(){openTab(a.getAttribute('data-tab'))})});
 
   // Reveal on scroll
